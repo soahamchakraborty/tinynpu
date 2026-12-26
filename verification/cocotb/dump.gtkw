@@ -1,0 +1,26 @@
+[*]
+[*] GTKWave Analyzer v3.3.126 (w)1999-2026 BSI
+[dumpfile] "/home/soaham/tinynpu/verification/cocotb/dump.vcd"
+[dumpfile_size] 128608
+[savefile] "/home/soaham/tinynpu/verification/cocotb/dump.gtkw"
+[timestart] 0
+*-15.800000 100500 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] tinynpu_mac
+[sst_width] 300
+[signals_width] 180
+[sst_expanded] 1
+@28
+tinynpu_mac.clk_i
+tinynpu_mac.rst_n_i
+tinynpu_mac.acc_clear_i
+@424
+tinynpu_mac.a_i[7:0]
+tinynpu_mac.b_i[7:0]
+tinynpu_mac.acc_o[31:0]
+@200
+-
+@424
+tinynpu_mac.product_s[15:0]
+tinynpu_mac.product_ext_s[31:0]
+tinynpu_mac.acc_q[31:0]
+tinynpu_mac.acc_d[31:0]

@@ -1,0 +1,54 @@
+make: Entering directory '/home/soaham/tinynpu/verification/cocotb'
+rm -f results.xml
+rm -f results.xml
+COCOTB_TEST_MODULES=test_tinynpu_mac COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tinynpu_mac TOPLEVEL_LANG=verilog       \
+         sim_build/Vtop  --trace --trace-structs   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/usr/lib/x86_64-linux-gnu/libpython3.14.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/home/soaham/tinynpu/.venv/lib/python3.14/site-packages/cocotb/simulator.cpython-314-x86_64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.14.0 interpreter at /home/soaham/tinynpu/.venv/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1798313120
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /home/soaham/tinynpu/.venv/lib/python3.14/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Verilator version 5.054 2026-11-01
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_reset_and_release (1/8)
+                                                            Check synchronous reset and accumulation after release (spec §3-4).
+    35.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_reset_and_release passed
+    35.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_clear_priority (2/8)
+                                                            Clear suppresses the product in the same cycle (spec §3).
+   110.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_clear_priority passed
+   110.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_reset_priority_over_clear (3/8)
+                                                            Reset dominates clear when both are asserted (spec §3-4).
+   155.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_reset_priority_over_clear passed
+   155.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_zero_operands_hold (4/8)
+                                                            Zero operands leave the accumulator unchanged (D-03, A-07).
+   200.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_zero_operands_hold passed
+   200.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_extreme_products (5/8)
+                                                            Extreme and mixed-sign products, isolated and accumulated (spec §5).
+   345.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_extreme_products passed
+   345.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_signed_sequence (6/8)
+                                                            11-step hand-computed signed sequence from the model sanity checks.
+   470.00ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_signed_sequence passed
+   470.00ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_int32_wraparound (7/8)
+                                                            Standalone INT32 wraparound semantics (131072 edges; opt-in, spec §5).
+1311205.01ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_int32_wraparound passed
+1311205.01ns INFO     cocotb.regression                  running test_tinynpu_mac.test_mac_random_seeded (8/8)
+                                                            500 seeded random steps with exact per-cycle model comparison.
+1311205.01ns INFO     cocotb.tinynpu_mac                 SEED=20261227 iterations=500
+1316220.01ns INFO     cocotb.regression                  test_tinynpu_mac.test_mac_random_seeded passed
+1316220.01ns INFO     cocotb.regression                  *************************************************************************************************************
+                                                        ** TEST                                                 STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *************************************************************************************************************
+                                                        ** test_tinynpu_mac.test_mac_reset_and_release           PASS          35.00           0.00      27596.17  **
+                                                        ** test_tinynpu_mac.test_mac_clear_priority              PASS          75.00           0.00     116400.88  **
+                                                        ** test_tinynpu_mac.test_mac_reset_priority_over_clear   PASS          45.00           0.00      97946.60  **
+                                                        ** test_tinynpu_mac.test_mac_zero_operands_hold          PASS          45.00           0.00      42832.30  **
+                                                        ** test_tinynpu_mac.test_mac_extreme_products            PASS         145.00           0.00     130318.69  **
+                                                        ** test_tinynpu_mac.test_mac_signed_sequence             PASS         125.00           0.00     132131.26  **
+                                                        ** test_tinynpu_mac.test_mac_int32_wraparound            PASS     1310735.00           8.20     159776.61  **
+                                                        ** test_tinynpu_mac.test_mac_random_seeded               PASS        5015.00           0.09      57536.47  **
+                                                        *************************************************************************************************************
+                                                        ** TESTS=8 PASS=8 FAIL=0 SKIP=0                                   1316220.01           8.30     158534.43  **
+                                                        *************************************************************************************************************
+- (null):0: Verilog $finish
+make: Leaving directory '/home/soaham/tinynpu/verification/cocotb'
